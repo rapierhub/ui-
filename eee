@@ -902,7 +902,7 @@ do
         FontMedium = Font.fromEnum(Enum.Font.GothamBold),
         FontBold = Font.fromEnum(Enum.Font.GothamBold),
         FontTitle = Font.fromEnum(Enum.Font.GothamBold),
-        FontLogo = Font.new('rbxasset://fonts/families/Merriweather.json', Enum.FontWeight.Black),
+        FontLogo = Font.new('rbxasset://fonts/families/Merriweather.json', Enum.FontWeight.Heavy),
     }
     Library.__index = Library
     Library.Sections.__index = Library.Sections

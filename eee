@@ -3258,15 +3258,17 @@ do
             Padding(Frame, 0, 0, 10, 12)
             List(Frame, 8, true)
 
-            local Logo = Library:Logo(Frame, Icon, 18)
+            if Icon ~= nil then
+                local Logo = Library:Logo(Frame, Icon, 18)
 
-            Logo.Instance.LayoutOrder = 1
-            Logo.Instance.ZIndex = 11
+                Logo.Instance.LayoutOrder = 1
+                Logo.Instance.ZIndex = 11
+            end
 
             local Title = New('TextLabel', {
                 Parent = Frame.Instance,
                 BackgroundTransparency = 1,
-                FontFace = Library.FontMedium,
+                FontFace = Icon == nil and Library.FontLogo or Library.FontMedium,
                 TextSize = 14,
                 Text = tostring(Name or 'Fire'),
                 Size = UDim2New(0, 0, 1, 0),

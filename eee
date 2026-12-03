@@ -3708,15 +3708,19 @@ do
                 Items['GameName'] = New('TextLabel', {
                     Parent = Items['TitleHolder'].Instance,
                     BackgroundTransparency = 1,
-                    TextSize = 11,
+                    TextSize = Window.Icon == nil and 13 or 11,
                     Text = Window.SubTitle,
                     TextXAlignment = Enum.TextXAlignment.Left,
                     TextTruncate = Enum.TextTruncate.AtEnd,
-                    Position = UDim2FromOffset(0, 22),
-                    Size = UDim2New(1, 0, 0, 13),
+                    Position = Window.Icon == nil and UDim2New(0, 0, 0.5, -7) or UDim2FromOffset(0, 22),
+                    Size = UDim2New(1, 0, 0, 14),
                 }, {
                     TextColor3 = 'Dark Text',
                 })
+
+                if Window.Icon == nil then
+                    Items['Title'].Instance.Visible = false
+                end
 
                 if Window.SubTitle == '' then
                     Library:Thread(function()

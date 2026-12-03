@@ -1919,6 +1919,12 @@ do
 
         return Holder
     end
+    Library.AccentContrast = function()
+        local Accent = Library.Theme.Accent
+        local Luma = 0.299 * Accent.R + 0.587 * Accent.G + 0.114 * Accent.B
+
+        return Luma > 0.62 and FromRGB(28, 31, 37) or FromRGB(255, 255, 255)
+    end
     Library.TextLogo = function(self, Parent, Size, Mono)
         local Holder = New('Frame', {
             Parent = Parent.Instance,
@@ -4917,13 +4923,16 @@ Try a different search or clear the filter.]],
 
                 Items['CheckImage'] = New('ImageLabel', {
                     Parent = Items['Accent'].Instance,
-                    ImageColor3 = FromRGB(255, 255, 255),
                     ImageTransparency = 1,
                     AnchorPoint = Vector2New(0.5, 0.5),
                     Image = (Library.GetIcon('check') or {}).Url or 'rbxassetid://74979969250992',
                     BackgroundTransparency = 1,
                     Position = UDim2New(0.5, 0, 0.5, 0),
                     Size = UDim2FromOffset(12, 12),
+                }, {
+                    ImageColor3 = function()
+                        return Library.AccentContrast()
+                    end,
                 })
 
                 Library:FitRowText(Items['Text'], Items['Right'], 26)

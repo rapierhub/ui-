@@ -902,6 +902,7 @@ do
         FontMedium = Font.fromEnum(Enum.Font.GothamBold),
         FontBold = Font.fromEnum(Enum.Font.GothamBold),
         FontTitle = Font.fromEnum(Enum.Font.GothamBold),
+        FontLogo = Font.new('rbxasset://fonts/families/Merriweather.json', Enum.FontWeight.Black),
     }
     Library.__index = Library
     Library.Sections.__index = Library.Sections
@@ -935,6 +936,7 @@ do
     end
 
     local Themes = {
+        ['Snow'] = MakeTheme(FromRGB(13, 15, 19), FromRGB(20, 23, 28), FromRGB(46, 51, 60), FromRGB(240, 244, 249), FromRGB(126, 134, 146), FromRGB(27, 30, 36), FromRGB(236, 242, 250)),
         ['Fire'] = MakeTheme(FromRGB(15, 14, 14), FromRGB(22, 21, 21), FromRGB(46, 43, 42), FromRGB(240, 238, 236), FromRGB(128, 123, 120), FromRGB(32, 30, 30), FromRGB(255, 106, 26)),
         ['Ember'] = MakeTheme(FromRGB(14, 9, 9), FromRGB(20, 13, 13), FromRGB(46, 28, 28), FromRGB(240, 226, 222), FromRGB(148, 118, 114), FromRGB(29, 18, 18), FromRGB(232, 58, 34)),
         ['Lemon'] = MakeTheme(FromRGB(16, 16, 12), FromRGB(24, 24, 18), FromRGB(50, 49, 36), FromRGB(242, 241, 226), FromRGB(130, 128, 104), FromRGB(34, 34, 25), FromRGB(201, 168, 38)),
@@ -958,6 +960,7 @@ do
         ['Material'] = MakeTheme(FromRGB(38, 50, 56), FromRGB(55, 71, 79), FromRGB(69, 90, 100), FromRGB(236, 239, 241), FromRGB(128, 147, 155), FromRGB(55, 71, 79), FromRGB(128, 203, 196)),
     }
     local ThemeNames = {
+        'Snow',
         'Fire',
         'Ember',
         'Lemon',
@@ -981,7 +984,7 @@ do
         'Material',
     }
 
-    Library.Theme = TableClone(Themes['Lemon'])
+    Library.Theme = TableClone(Themes['Snow'])
     Library.Themes = Themes
 
     local FolderDirectory = 'lds13'
@@ -1916,124 +1919,52 @@ do
 
         return Holder
     end
-    Library.LemonLogo = function(self, Parent, Size, Mono)
-        local Tilt = -24
-        local Radians = math.rad(Tilt)
-        local DirX, DirY = math.cos(Radians), math.sin(Radians)
+    Library.TextLogo = function(self, Parent, Size, Mono)
         local Holder = New('Frame', {
             Parent = Parent.Instance,
             BackgroundTransparency = 1,
             Size = UDim2FromOffset(Size, Size),
         })
+        local ColorProps = Mono and nil or {
+            TextColor3 = 'Accent',
+        }
+        local RuleProps = Mono and nil or {
+            BackgroundColor3 = 'Accent',
+        }
 
-        local function BodyTheme()
-            if Mono then
-                return {
-                    BackgroundColor3 = function()
-                        return FromRGB(255, 255, 255)
-                    end,
-                }
-            end
-
-            return {
-                BackgroundColor3 = 'Accent',
-            }
-        end
-        local function GlossTheme()
-            if Mono then
-                return {
-                    BackgroundColor3 = 'Accent',
-                }
-            end
-
-            return {
-                BackgroundColor3 = function()
-                    return Library.Theme.Accent:Lerp(FromRGB(255, 248, 200), 0.6)
-                end,
-            }
-        end
-
-        local Leaf = New('Frame', {
-            Parent = Holder.Instance,
-            AnchorPoint = Vector2New(0.5, 0.5),
-            Position = UDim2New(0.5 + 0.4 * DirX, 0, 0.5 + 0.4 * DirY, 0),
-            Size = UDim2New(0.26, 0, 0.16, 0),
-            Rotation = Tilt + 38,
-            BackgroundColor3 = FromRGB(126, 181, 74),
-        })
-
-        New('UICorner', {
-            Parent = Leaf.Instance,
-            CornerRadius = UDimNew(0.5, 0),
-        })
-
-        for _, Side in {
-            1,
-            -1,
-        }do
-            local Nub = New('Frame', {
-                Parent = Holder.Instance,
-                AnchorPoint = Vector2New(0.5, 0.5),
-                Position = UDim2New(0.5 + Side * 0.37 * DirX, 0, 0.5 + Side * 0.37 * DirY, 0),
-                Size = UDim2New(0.2, 0, 0.2, 0),
-                Rotation = Tilt + 45,
-            }, BodyTheme())
-
-            New('UICorner', {
-                Parent = Nub.Instance,
-                CornerRadius = UDimNew(0, 2),
-            })
-        end
-
-        local Body = New('Frame', {
+        New('TextLabel', {
             Parent = Holder.Instance,
             AnchorPoint = Vector2New(0.5, 0.5),
             Position = UDim2New(0.5, 0, 0.5, 0),
-            Size = UDim2New(0.84, 0, 0.58, 0),
-            Rotation = Tilt,
-            ZIndex = 2,
-        }, BodyTheme())
+            Size = UDim2New(1.9, 0, 0.6, 0),
+            BackgroundTransparency = 1,
+            Text = '1812',
+            TextScaled = true,
+            FontFace = Library.FontLogo,
+            TextColor3 = Mono and FromRGB(255, 255, 255) or nil,
+        }, ColorProps)
 
-        New('UICorner', {
-            Parent = Body.Instance,
-            CornerRadius = UDimNew(0.5, 0),
-        })
-
-        local Gloss = New('Frame', {
-            Parent = Holder.Instance,
-            AnchorPoint = Vector2New(0.5, 0.5),
-            Position = UDim2New(0.5 - 0.12 * DirX - 0.06, 0, 0.5 - 0.12 * DirY - 0.04, 0),
-            Size = UDim2New(0.4, 0, 0.17, 0),
-            Rotation = Tilt,
-            ZIndex = 3,
-        }, GlossTheme())
-
-        New('UICorner', {
-            Parent = Gloss.Instance,
-            CornerRadius = UDimNew(0.5, 0),
-        })
+        for _, Y in {
+            0.08,
+            0.92,
+        }do
+            New('Frame', {
+                Parent = Holder.Instance,
+                AnchorPoint = Vector2New(0.5, 0.5),
+                Position = UDim2New(0.5, 0, Y, 0),
+                Size = UDim2New(1.3, 0, 0, 1),
+                BorderSizePixel = 0,
+                BackgroundTransparency = 0.35,
+                BackgroundColor3 = Mono and FromRGB(255, 255, 255) or nil,
+            }, RuleProps)
+        end
 
         return Holder
     end
     Library.Logo = function(self, Parent, Icon, Size, Mono)
         if Icon == nil then
             if self.UseDrawnLogo ~= false then
-                local Lemon = self.GetIcon('citrus')
-
-                if Lemon then
-                    return New('ImageLabel', {
-                        Parent = Parent.Instance,
-                        BackgroundTransparency = 1,
-                        Image = Lemon.Url,
-                        ScaleType = Enum.ScaleType.Fit,
-                        ImageColor3 = Mono and FromRGB(255, 255, 255) or nil,
-                        Size = UDim2FromOffset(Size, Size),
-                    }, not Mono and {
-                        ImageColor3 = 'Accent',
-                    } or nil)
-                end
-
-                return self:LemonLogo(Parent, Size, Mono)
+                return self:TextLogo(Parent, Size, Mono)
             end
 
             local Asset = self:GetLogoAsset()
@@ -2048,7 +1979,7 @@ do
                 })
             end
 
-            return self:LemonLogo(Parent, Size, Mono)
+            return self:TextLogo(Parent, Size, Mono)
         end
 
         local Item = Image(Parent, Icon, Size)
@@ -6148,6 +6079,7 @@ Try a different search or clear the filter.]],
                 Name = 'Theme',
                 Flag = 'Theme',
                 Items = ThemeNames,
+                Default = 'Snow',
                 Multi = false,
                 Callback = function(Value)
                     if Library.Themes[Value] then
